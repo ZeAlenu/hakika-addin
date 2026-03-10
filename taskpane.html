@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>סרגל חקיקה</title>
+  <script src="https://appsforoffice.microsoft.com/lib/1.1/hosted/office.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      direction: rtl;
+      background: #f5f5f5;
+      color: #333;
+      padding: 16px;
+    }
+    h2 {
+      font-size: 16px;
+      color: #1a3a5c;
+      border-bottom: 2px solid #f97316;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+    }
+    .section { margin-bottom: 20px; }
+    .btn-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .btn {
+      padding: 10px 8px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      background: white;
+      cursor: pointer;
+      font-size: 13px;
+      text-align: center;
+      transition: all 0.15s;
+    }
+    .btn:hover {
+      background: #e8f0fe;
+      border-color: #4a90d9;
+    }
+    .btn:active {
+      background: #d0e0f0;
+    }
+    .btn-wide {
+      grid-column: span 2;
+    }
+    .btn-primary {
+      background: #1a3a5c;
+      color: white;
+      border-color: #1a3a5c;
+    }
+    .btn-primary:hover {
+      background: #2a4a6c;
+    }
+    .status {
+      margin-top: 16px;
+      padding: 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      background: #e8f5e9;
+      color: #2e7d32;
+      display: none;
+    }
+    .doc-type-select {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 13px;
+      margin-bottom: 8px;
+      direction: rtl;
+    }
+  </style>
+</head>
+<body>
+  <div class="section">
+    <h2>📄 יצירת מסמך</h2>
+    <select id="docType" class="doc-type-select">
+      <option value="bill">הצעת חוק</option>
+      <option value="memorandum">תזכיר חוק</option>
+      <option value="regulations">טיוטת תקנות</option>
+      <option value="order">טיוטת צו</option>
+      <option value="rules">טיוטת כללים</option>
+    </select>
+    <div class="btn-grid">
+      <button class="btn btn-primary btn-wide" onclick="createNewDoc()">מסמך חדש</button>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>🏗️ מבנה</h2>
+    <div class="btn-grid">
+      <button class="btn" onclick="runCommand('insertMainSection')">סעיף ראשי</button>
+      <button class="btn" onclick="runCommand('insertChapter')">כותרת פרק</button>
+      <button class="btn" onclick="runCommand('addRow')">הוסף שורה</button>
+      <button class="btn" onclick="runCommand('levelIn')">רמה פנימה ←</button>
+      <button class="btn" onclick="runCommand('levelOut')">רמה אחורה →</button>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>🎨 סגנונות</h2>
+    <div class="btn-grid">
+      <button class="btn" onclick="runCommand('applyStyleContent')">תוכן</button>
+      <button class="btn" onclick="runCommand('applyStyleHeading')">כותרת</button>
+      <button class="btn" onclick="runCommand('applyStyleSideHeading')">כותרת צידית</button>
+      <button class="btn" onclick="runCommand('applyStyleDefinition')">הגדרה</button>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>🔧 כלים</h2>
+    <div class="btn-grid">
+      <button class="btn btn-wide" onclick="runCommand('fixAll')">🔧 תקן הכל</button>
+    </div>
+  </div>
+
+  <div id="status" class="status"></div>
+
+  <script>
+    Office.onReady(function() {
+      console.log('Hakika Add-in ready');
+    });
+
+    function showStatus(msg) {
+      var el = document.getElementById('status');
+      el.textContent = msg;
+      el.style.display = 'block';
+      setTimeout(function() { el.style.display = 'none'; }, 3000);
+    }
+
+    function createNewDoc() {
+      // Uses the same function as the ribbon button
+      runCommand('newDocument');
+    }
+
+    function runCommand(name) {
+      // For taskpane buttons, we call the same Office.js functions
+      // The commands.ts registers them via Office.actions.associate
+      showStatus('מבצע: ' + name + '...');
+      
+      // Direct execution via the registered function
+      if (typeof window[name] === 'function') {
+        window[name]({ completed: function() { showStatus('✅ בוצע'); } });
+      } else {
+        showStatus('⚠️ פונקציה לא נמצאה: ' + name);
+      }
+    }
+  </script>
+</body>
+</html>

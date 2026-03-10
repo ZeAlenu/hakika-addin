@@ -1,0 +1,337 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OfficeApp
+  xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+  xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides"
+  xsi:type="TaskPaneApp">
+  
+  <Id>a1b2c3d4-e5f6-7890-abcd-hakika000001</Id>
+  <Version>1.0.0</Version>
+  <ProviderName>זה עלינו</ProviderName>
+  <DefaultLocale>he-IL</DefaultLocale>
+  <DisplayName DefaultValue="סרגל חקיקה — חקיקה"/>
+  <Description DefaultValue="סרגל כלים לכתיבת חקיקה בפורמט הכנסת"/>
+  <IconUrl DefaultValue="https://localhost:3000/assets/icon-32.png"/>
+  <HighResolutionIconUrl DefaultValue="https://localhost:3000/assets/icon-64.png"/>
+  <SupportUrl DefaultValue="https://zan.org.il"/>
+  
+  <Hosts>
+    <Host Name="Document"/>
+  </Hosts>
+  
+  <Requirements>
+    <Sets>
+      <Set Name="WordApi" MinVersion="1.3"/>
+    </Sets>
+  </Requirements>
+  
+  <DefaultSettings>
+    <SourceLocation DefaultValue="https://localhost:3000/taskpane.html"/>
+  </DefaultSettings>
+  
+  <Permissions>ReadWriteDocument</Permissions>
+  
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <Hosts>
+      <Host xsi:type="Document">
+        <DesktopFormFactor>
+          <GetStarted>
+            <Title resid="GetStarted.Title"/>
+            <Description resid="GetStarted.Description"/>
+            <LearnMoreUrl resid="GetStarted.LearnMoreUrl"/>
+          </GetStarted>
+          
+          <!-- Ribbon tab -->
+          <ExtensionPoint xsi:type="PrimaryCommandSurface">
+            <CustomTab id="HakikaTab">
+              <Group id="HakikaGroup.Structure">
+                <Label resid="Group.Structure.Label"/>
+                <Icon>
+                  <bt:Image size="16" resid="Icon.Structure.16"/>
+                  <bt:Image size="32" resid="Icon.Structure.32"/>
+                  <bt:Image size="80" resid="Icon.Structure.80"/>
+                </Icon>
+                
+                <!-- New Document -->
+                <Control xsi:type="Button" id="BtnNewDoc">
+                  <Label resid="Btn.NewDoc.Label"/>
+                  <Supertip>
+                    <Title resid="Btn.NewDoc.Label"/>
+                    <Description resid="Btn.NewDoc.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.Structure.16"/>
+                    <bt:Image size="32" resid="Icon.Structure.32"/>
+                    <bt:Image size="80" resid="Icon.Structure.80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>newDocument</FunctionName>
+                  </Action>
+                </Control>
+                
+                <!-- Add Row -->
+                <Control xsi:type="Button" id="BtnAddRow">
+                  <Label resid="Btn.AddRow.Label"/>
+                  <Supertip>
+                    <Title resid="Btn.AddRow.Label"/>
+                    <Description resid="Btn.AddRow.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.Structure.16"/>
+                    <bt:Image size="32" resid="Icon.Structure.32"/>
+                    <bt:Image size="80" resid="Icon.Structure.80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>addRow</FunctionName>
+                  </Action>
+                </Control>
+                
+                <!-- Level In -->
+                <Control xsi:type="Button" id="BtnLevelIn">
+                  <Label resid="Btn.LevelIn.Label"/>
+                  <Supertip>
+                    <Title resid="Btn.LevelIn.Label"/>
+                    <Description resid="Btn.LevelIn.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.Structure.16"/>
+                    <bt:Image size="32" resid="Icon.Structure.32"/>
+                    <bt:Image size="80" resid="Icon.Structure.80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>levelIn</FunctionName>
+                  </Action>
+                </Control>
+                
+                <!-- Level Out -->
+                <Control xsi:type="Button" id="BtnLevelOut">
+                  <Label resid="Btn.LevelOut.Label"/>
+                  <Supertip>
+                    <Title resid="Btn.LevelOut.Label"/>
+                    <Description resid="Btn.LevelOut.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.Structure.16"/>
+                    <bt:Image size="32" resid="Icon.Structure.32"/>
+                    <bt:Image size="80" resid="Icon.Structure.80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>levelOut</FunctionName>
+                  </Action>
+                </Control>
+                
+                <!-- Main Section -->
+                <Control xsi:type="Button" id="BtnMainSection">
+                  <Label resid="Btn.MainSection.Label"/>
+                  <Supertip>
+                    <Title resid="Btn.MainSection.Label"/>
+                    <Description resid="Btn.MainSection.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.Structure.16"/>
+                    <bt:Image size="32" resid="Icon.Structure.32"/>
+                    <bt:Image size="80" resid="Icon.Structure.80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>insertMainSection</FunctionName>
+                  </Action>
+                </Control>
+                
+                <!-- Chapter Heading -->
+                <Control xsi:type="Button" id="BtnChapter">
+                  <Label resid="Btn.Chapter.Label"/>
+                  <Supertip>
+                    <Title resid="Btn.Chapter.Label"/>
+                    <Description resid="Btn.Chapter.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.Structure.16"/>
+                    <bt:Image size="32" resid="Icon.Structure.32"/>
+                    <bt:Image size="80" resid="Icon.Structure.80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>insertChapter</FunctionName>
+                  </Action>
+                </Control>
+              </Group>
+              
+              <Group id="HakikaGroup.Styles">
+                <Label resid="Group.Styles.Label"/>
+                <Icon>
+                  <bt:Image size="16" resid="Icon.Structure.16"/>
+                  <bt:Image size="32" resid="Icon.Structure.32"/>
+                  <bt:Image size="80" resid="Icon.Structure.80"/>
+                </Icon>
+                
+                <!-- Style: Content -->
+                <Control xsi:type="Button" id="BtnStyleContent">
+                  <Label resid="Btn.StyleContent.Label"/>
+                  <Supertip>
+                    <Title resid="Btn.StyleContent.Label"/>
+                    <Description resid="Btn.StyleContent.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.Structure.16"/>
+                    <bt:Image size="32" resid="Icon.Structure.32"/>
+                    <bt:Image size="80" resid="Icon.Structure.80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>applyStyleContent</FunctionName>
+                  </Action>
+                </Control>
+                
+                <!-- Style: Heading -->
+                <Control xsi:type="Button" id="BtnStyleHeading">
+                  <Label resid="Btn.StyleHeading.Label"/>
+                  <Supertip>
+                    <Title resid="Btn.StyleHeading.Label"/>
+                    <Description resid="Btn.StyleHeading.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.Structure.16"/>
+                    <bt:Image size="32" resid="Icon.Structure.32"/>
+                    <bt:Image size="80" resid="Icon.Structure.80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>applyStyleHeading</FunctionName>
+                  </Action>
+                </Control>
+                
+                <!-- Style: Side Heading -->
+                <Control xsi:type="Button" id="BtnStyleSide">
+                  <Label resid="Btn.StyleSide.Label"/>
+                  <Supertip>
+                    <Title resid="Btn.StyleSide.Label"/>
+                    <Description resid="Btn.StyleSide.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.Structure.16"/>
+                    <bt:Image size="32" resid="Icon.Structure.32"/>
+                    <bt:Image size="80" resid="Icon.Structure.80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>applyStyleSideHeading</FunctionName>
+                  </Action>
+                </Control>
+                
+                <!-- Style: Definition -->
+                <Control xsi:type="Button" id="BtnStyleDef">
+                  <Label resid="Btn.StyleDef.Label"/>
+                  <Supertip>
+                    <Title resid="Btn.StyleDef.Label"/>
+                    <Description resid="Btn.StyleDef.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.Structure.16"/>
+                    <bt:Image size="32" resid="Icon.Structure.32"/>
+                    <bt:Image size="80" resid="Icon.Structure.80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>applyStyleDefinition</FunctionName>
+                  </Action>
+                </Control>
+              </Group>
+              
+              <Group id="HakikaGroup.Tools">
+                <Label resid="Group.Tools.Label"/>
+                <Icon>
+                  <bt:Image size="16" resid="Icon.Structure.16"/>
+                  <bt:Image size="32" resid="Icon.Structure.32"/>
+                  <bt:Image size="80" resid="Icon.Structure.80"/>
+                </Icon>
+                
+                <!-- Fix All -->
+                <Control xsi:type="Button" id="BtnFixAll">
+                  <Label resid="Btn.FixAll.Label"/>
+                  <Supertip>
+                    <Title resid="Btn.FixAll.Label"/>
+                    <Description resid="Btn.FixAll.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.Structure.16"/>
+                    <bt:Image size="32" resid="Icon.Structure.32"/>
+                    <bt:Image size="80" resid="Icon.Structure.80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>fixAll</FunctionName>
+                  </Action>
+                </Control>
+                
+                <!-- Task Pane (advanced tools) -->
+                <Control xsi:type="Button" id="BtnTaskPane">
+                  <Label resid="Btn.TaskPane.Label"/>
+                  <Supertip>
+                    <Title resid="Btn.TaskPane.Label"/>
+                    <Description resid="Btn.TaskPane.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.Structure.16"/>
+                    <bt:Image size="32" resid="Icon.Structure.32"/>
+                    <bt:Image size="80" resid="Icon.Structure.80"/>
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <TaskpaneId>TaskPaneHakika</TaskpaneId>
+                    <SourceLocation resid="Taskpane.Url"/>
+                  </Action>
+                </Control>
+              </Group>
+              
+              <Label resid="Tab.Label"/>
+            </CustomTab>
+          </ExtensionPoint>
+          
+          <!-- Function file for ribbon button handlers -->
+          <FunctionFile resid="Functions.Url"/>
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+    
+    <Resources>
+      <bt:Images>
+        <bt:Image id="Icon.Structure.16" DefaultValue="https://localhost:3000/assets/icon-16.png"/>
+        <bt:Image id="Icon.Structure.32" DefaultValue="https://localhost:3000/assets/icon-32.png"/>
+        <bt:Image id="Icon.Structure.80" DefaultValue="https://localhost:3000/assets/icon-80.png"/>
+      </bt:Images>
+      <bt:Urls>
+        <bt:Url id="Functions.Url" DefaultValue="https://localhost:3000/functions.html"/>
+        <bt:Url id="Taskpane.Url" DefaultValue="https://localhost:3000/taskpane.html"/>
+        <bt:Url id="GetStarted.LearnMoreUrl" DefaultValue="https://zan.org.il"/>
+      </bt:Urls>
+      <bt:ShortStrings>
+        <bt:String id="Tab.Label" DefaultValue="חקיקה"/>
+        <bt:String id="Group.Structure.Label" DefaultValue="מבנה"/>
+        <bt:String id="Group.Styles.Label" DefaultValue="סגנונות"/>
+        <bt:String id="Group.Tools.Label" DefaultValue="כלים"/>
+        <bt:String id="GetStarted.Title" DefaultValue="סרגל חקיקה"/>
+        <bt:String id="Btn.NewDoc.Label" DefaultValue="מסמך חדש"/>
+        <bt:String id="Btn.AddRow.Label" DefaultValue="הוסף שורה"/>
+        <bt:String id="Btn.LevelIn.Label" DefaultValue="רמה פנימה"/>
+        <bt:String id="Btn.LevelOut.Label" DefaultValue="רמה אחורה"/>
+        <bt:String id="Btn.MainSection.Label" DefaultValue="סעיף ראשי"/>
+        <bt:String id="Btn.Chapter.Label" DefaultValue="כותרת פרק"/>
+        <bt:String id="Btn.StyleContent.Label" DefaultValue="תוכן"/>
+        <bt:String id="Btn.StyleHeading.Label" DefaultValue="כותרת"/>
+        <bt:String id="Btn.StyleSide.Label" DefaultValue="כותרת צידית"/>
+        <bt:String id="Btn.StyleDef.Label" DefaultValue="הגדרה"/>
+        <bt:String id="Btn.FixAll.Label" DefaultValue="תקן הכל"/>
+        <bt:String id="Btn.TaskPane.Label" DefaultValue="כלים מתקדמים"/>
+      </bt:ShortStrings>
+      <bt:LongStrings>
+        <bt:String id="GetStarted.Description" DefaultValue="סרגל כלים לכתיבת חקיקה בפורמט הכנסת"/>
+        <bt:String id="Btn.NewDoc.Tip" DefaultValue="יצירת מסמך חקיקה חדש (הצעת חוק, תזכיר, טיוטת תקנות)"/>
+        <bt:String id="Btn.AddRow.Tip" DefaultValue="הוספת שורה חדשה ברמה הנוכחית"/>
+        <bt:String id="Btn.LevelIn.Tip" DefaultValue="העמקת הזחה — רמה פנימה"/>
+        <bt:String id="Btn.LevelOut.Tip" DefaultValue="החזרת הזחה — רמה אחורה"/>
+        <bt:String id="Btn.MainSection.Tip" DefaultValue="הוספת סעיף ראשי חדש"/>
+        <bt:String id="Btn.Chapter.Tip" DefaultValue="הוספת כותרת פרק"/>
+        <bt:String id="Btn.StyleContent.Tip" DefaultValue="החלת סגנון תוכן חקיקה (TableBlock)"/>
+        <bt:String id="Btn.StyleHeading.Tip" DefaultValue="החלת סגנון כותרת (TableHead)"/>
+        <bt:String id="Btn.StyleSide.Tip" DefaultValue="החלת סגנון כותרת צידית"/>
+        <bt:String id="Btn.StyleDef.Tip" DefaultValue="החלת סגנון הגדרה (עם הזחה)"/>
+        <bt:String id="Btn.FixAll.Tip" DefaultValue="תיקון סגנונות, רוחב עמודות ופורמט"/>
+        <bt:String id="Btn.TaskPane.Tip" DefaultValue="פתיחת חלונית כלים מתקדמים"/>
+      </bt:LongStrings>
+    </Resources>
+  </VersionOverrides>
+</OfficeApp>

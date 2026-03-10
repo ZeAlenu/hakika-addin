@@ -1,0 +1,16 @@
+{
+  "name": "hakika-addin",
+  "version": "1.0.0",
+  "description": "סרגל חקיקה — Office Add-in לכתיבת חקיקה בפורמט הכנסת",
+  "scripts": {
+    "build": "esbuild src/commands.ts --bundle --outfile=dist/commands.js --format=iife --target=es2017",
+    "dev": "esbuild src/commands.ts --bundle --outfile=dist/commands.js --format=iife --target=es2017 --watch --servedir=.",
+    "start": "npx http-server -p 3000 --ssl --cert localhost.pem --key localhost-key.pem -c-1"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/office-js": "^1.0.421",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.9.3"
+  }
+}
