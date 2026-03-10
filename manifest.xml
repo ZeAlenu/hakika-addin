@@ -12,8 +12,8 @@
   <DefaultLocale>he-IL</DefaultLocale>
   <DisplayName DefaultValue="סרגל חקיקה — חקיקה"/>
   <Description DefaultValue="סרגל כלים לכתיבת חקיקה בפורמט הכנסת"/>
-  <IconUrl DefaultValue="https://localhost:3000/assets/icon-32.png"/>
-  <HighResolutionIconUrl DefaultValue="https://localhost:3000/assets/icon-64.png"/>
+  <IconUrl DefaultValue="https://zealenu.github.io/hakika-addin/assets/icon-32.png"/>
+  <HighResolutionIconUrl DefaultValue="https://zealenu.github.io/hakika-addin/assets/icon-64.png"/>
   <SupportUrl DefaultValue="https://zan.org.il"/>
   
   <Hosts>
@@ -27,7 +27,7 @@
   </Requirements>
   
   <DefaultSettings>
-    <SourceLocation DefaultValue="https://localhost:3000/taskpane.html"/>
+    <SourceLocation DefaultValue="https://zealenu.github.io/hakika-addin/taskpane.html"/>
   </DefaultSettings>
   
   <Permissions>ReadWriteDocument</Permissions>
@@ -289,13 +289,13 @@
     
     <Resources>
       <bt:Images>
-        <bt:Image id="Icon.Structure.16" DefaultValue="https://localhost:3000/assets/icon-16.png"/>
-        <bt:Image id="Icon.Structure.32" DefaultValue="https://localhost:3000/assets/icon-32.png"/>
-        <bt:Image id="Icon.Structure.80" DefaultValue="https://localhost:3000/assets/icon-80.png"/>
+        <bt:Image id="Icon.Structure.16" DefaultValue="https://zealenu.github.io/hakika-addin/assets/icon-16.png"/>
+        <bt:Image id="Icon.Structure.32" DefaultValue="https://zealenu.github.io/hakika-addin/assets/icon-32.png"/>
+        <bt:Image id="Icon.Structure.80" DefaultValue="https://zealenu.github.io/hakika-addin/assets/icon-80.png"/>
       </bt:Images>
       <bt:Urls>
-        <bt:Url id="Functions.Url" DefaultValue="https://localhost:3000/functions.html"/>
-        <bt:Url id="Taskpane.Url" DefaultValue="https://localhost:3000/taskpane.html"/>
+        <bt:Url id="Functions.Url" DefaultValue="https://zealenu.github.io/hakika-addin/functions.html"/>
+        <bt:Url id="Taskpane.Url" DefaultValue="https://zealenu.github.io/hakika-addin/taskpane.html"/>
         <bt:Url id="GetStarted.LearnMoreUrl" DefaultValue="https://zan.org.il"/>
       </bt:Urls>
       <bt:ShortStrings>
